@@ -138,6 +138,27 @@ final class VariableTests: XCTestCase {
       let result = try variable.resolve(self.context) as? String
       try expect(result) == "Carlton"
     }
+
+    it("returns nil for the last item of an empty array") {
+      let context = Context(dictionary: ["items": [Any]()])
+      let variable = Variable("items.last")
+      let result = try variable.resolve(context)
+      try expect(result).to.beNil()
+    }
+
+    it("returns nil for the first item of an empty array") {
+      let context = Context(dictionary: ["items": [Any]()])
+      let variable = Variable("items.first")
+      let result = try variable.resolve(context)
+      try expect(result).to.beNil()
+    }
+
+    it("returns nil for the last character of an empty string") {
+      let context = Context(dictionary: ["value": ""])
+      let variable = Variable("value.last")
+      let result = try variable.resolve(context)
+      try expect(result).to.beNil()
+    }
   }
 
   func testDynamicMemberLookup() {
