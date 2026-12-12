@@ -147,6 +147,7 @@ public struct Variable: Equatable, Resolvable {
     } else if bit == "first" {
       return collection.first
     } else if bit == "last" {
+      guard !collection.isEmpty else { return nil }
       return collection[collection.index(collection.endIndex, offsetBy: -1)]
     } else if bit == "count" {
       return collection.count
